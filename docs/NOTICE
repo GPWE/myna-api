@@ -1,0 +1,49 @@
+Third-party and upstream notices for myna-api
+=============================================
+
+myna-api is Copyright (C) 2026 myna-api contributors and licensed under the
+GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later); see
+LICENSE.
+
+Disclaimer of Affiliation
+-------------------------
+
+myna-api is an independent, community-maintained open-source speech-to-text
+backend for Ubuntu Myna. It is not affiliated with, endorsed by, or sponsored
+by Canonical Ltd., OpenAI, Google LLC, or OpenRouter, Inc.
+
+Upstream Attribution: Canonical Myna
+------------------------------------
+
+The files under ``src/myna/`` (``myna.core``, ``myna.server``, and
+``myna.testbed``), portions of ``src/myna_api/server.py``, and portions of
+``snap/snapcraft.yaml`` and ``scripts/server.sh`` are derived from the
+Canonical Myna project (https://github.com/canonical/myna), Copyright (C)
+Canonical Ltd., licensed under the GNU Affero General Public License, version 3
+or later (AGPL-3.0-or-later).
+
+Summary of modifications made for myna-api (2026) per AGPL-3.0 Section 5(a):
+- ``src/myna/__init__.py``, ``src/myna/testbed/__init__.py``,
+  ``src/myna/testbed/adapter.py``: removed local ASR model adapters (whisper,
+  parakeet, nemotron, indicconformer, funasr, cuda_probe), text/translation
+  services, offline evaluation benchmarker, and unused ``runtime_versions``.
+- ``src/myna/core/__init__.py``, ``src/myna/core/audio.py``: exported
+  ``PcmFramer`` and removed unused ``AudioSource`` protocol.
+- ``src/myna/core/capabilities.py``, ``src/myna/core/events.py``,
+  ``src/myna/core/protocol.py``, ``src/myna/core/session.py``: hardened wire
+  deserialization input validation.
+- ``src/myna/core/resample.py``: enforced sample-rate bounds ([8000, 192000] Hz)
+  and polyphase factor cap (<= 256) and added ``reset()``.
+- ``src/myna/core/transport.py``, ``src/myna/testbed/fake.py``,
+  ``src/myna/server/lifecycle.py``: added explicit ``streaming`` property and
+  ``unload()`` method to ``SttService`` / ``FakeAdapter`` and removed local
+  model page-fault/arena-trimming code.
+- ``src/myna/core/transport_ws.py``, ``src/myna/core/wire_ie115.py``: added
+  cloud API error code mappings, clean IE115 refusal on unsupported sample
+  rates, clean socket closure on pre-commit adapter errors, and strict JSON
+  frame validation aborting ingress on mid-session protocol errors.
+- ``src/myna/server/cli.py``, ``src/myna/server/__main__.py``,
+  ``src/myna/server/provider_env.py``, ``src/myna_api/server.py``: decoupled
+  server CLI wiring into ``myna_api.server`` with ``api`` as the default
+  adapter, ``0600`` default standalone socket permissions (``0666`` under
+  ``--share-provider``), and automatic ``unload()`` on shutdown.
